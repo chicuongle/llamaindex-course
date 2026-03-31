@@ -1,0 +1,61 @@
+{
+    "name": "LlamaIndex Course",
+    "image": "mcr.microsoft.com/devcontainers/python:3.11",
+    "features": {
+        "ghcr.io/devcontainers/features/python:1": {
+            "installJupyterlab": true,
+            "version": "latest"
+        },
+        // uv: fast Python package manager by Astral (replaces pip/venv/pip-tools)
+        "ghcr.io/devcontainers-contrib/features/uv:1": {}
+    },
+    // After container is created:
+    //   1. Install all project + dev dependencies via uv
+    //   2. Install pre-commit hooks
+    "postCreateCommand": "uv sync --all-extras && pre-commit install",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                // Python language support
+                "ms-python.python",
+                // Jupyter notebook support
+                "ms-toolsai.jupyter",
+                // Ruff: linter + formatter (replaces flake8, black, isort)
+                "charliermarsh.ruff",
+                // Mypy: static type checker
+                "ms-python.mypy-type-checker",
+                // Test explorer UI for pytest
+                "littlefoxteam.vscode-python-test-adapter",
+                // Coverage gutters: visualise coverage.py results inline
+                "ryanluker.vscode-coverage-gutters",
+                "kilocode.kilo-code"
+            ],
+            "settings": {
+                // Use ruff as the default formatter
+                "editor.formatOnSave": true,
+                "[python]": {
+                    "editor.defaultFormatter": "charliermarsh.ruff",
+                    "editor.codeActionsOnSave": {
+                        "source.fixAll.ruff": "explicit",
+                        "source.organizeImports.ruff": "explicit"
+                    }
+                },
+                // Pytest as the test framework
+                "python.testing.pytestEnabled": true,
+                "python.testing.unittestEnabled": false,
+                "python.testing.pytestArgs": [
+                    "--cov=.",
+                    "--cov-report=xml",
+                    "-v"
+                ],
+                // Mypy type checking
+                "mypy-type-checker.args": [
+                    "--strict"
+                ],
+                // Show coverage gutters automatically
+                "coverage-gutters.showGutterCoverage": true,
+                "coverage-gutters.showLineCoverage": true
+            }
+        }
+    }
+}

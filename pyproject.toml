@@ -1,0 +1,52 @@
+[project]
+name = "llamaindex-course"
+version = "0.1.0"
+description = "LlamaIndex Course project"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+# Install with: uv sync --all-extras
+dev = [
+    # --- Test runner ---
+    "pytest>=8.0",
+    # --- Coverage ---
+    "pytest-cov>=5.0",
+    # --- TDD watch mode: re-runs tests on every file save ---
+    "pytest-watch>=4.2",
+    # --- Property-based testing: generates edge-case inputs automatically ---
+    "hypothesis>=6.0",
+    # --- Linter + formatter (replaces flake8, black, isort) ---
+    "ruff>=0.4",
+    # --- Static type checker ---
+    "mypy>=1.10",
+    # --- Git hooks runner ---
+    "pre-commit>=3.0",
+]
+
+# ---------------------------------------------------------------------------
+# Tool configuration
+# ---------------------------------------------------------------------------
+
+[tool.pytest.ini_options]
+addopts = "-v --cov=. --cov-report=term-missing --cov-report=xml"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+omit = ["tests/*", ".venv/*"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+# E/W = pycodestyle, F = pyflakes, I = isort, UP = pyupgrade, B = flake8-bugbear
+select = ["E", "W", "F", "I", "UP", "B"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
